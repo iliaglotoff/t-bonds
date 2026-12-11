@@ -52,6 +52,7 @@ final class ChatContextActionsTests: XCTestCase {
         XCTAssertEqual(unknown.top, "—")
     }
 
+    @MainActor
     func testPlanConfirmationSummarizesInsteadOfRepeatingTheList() {
         let event = BAgentEvent(id: "sale", title: "План продажи облигаций", status: "new",
                                 actions: (0..<12).map { _ in .init(side: "sell", amount_rub: 1000) }, total_sell_rub: 11802.92)
@@ -60,6 +61,7 @@ final class ChatContextActionsTests: XCTestCase {
         XCTAssertEqual(rows.map(\.1), ["12", rub(11802.92), "Брокерский счет"])
     }
 
+    @MainActor
     func testLongListsFoldToThreeRows() {
         XCTAssertFalse(FoldedRows<Int, EmptyView>.folds(3))
         XCTAssertTrue(FoldedRows<Int, EmptyView>.folds(4))

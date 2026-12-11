@@ -57,6 +57,7 @@ final class ChatDatesTests: XCTestCase {
             .contains("Нажмите"))
     }
 
+    @MainActor
     func testBasketFromTheOtherModeIsLabelled() {
         XCTAssertEqual(BasketCard.otherMode("sandbox", current: "production"), "Песочница")
         XCTAssertEqual(BasketCard.otherMode("production", current: "sandbox"), "Реальный счёт")
@@ -64,6 +65,7 @@ final class ChatDatesTests: XCTestCase {
         XCTAssertNil(BasketCard.otherMode(nil, current: "production"))
     }
 
+    @MainActor
     func testRetryButtonCountsOnlyFailedOrders() {
         func legs(_ statuses: [String]) -> [BBasket.Leg] { statuses.map { BBasket.Leg(status: $0) } }
         XCTAssertNil(BasketCard.retryTitle(legs(["submitted", "submitted"])))
