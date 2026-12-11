@@ -51,9 +51,18 @@ final class ProfileAndOrdersTests: XCTestCase {
         return store
     }
     private func clean(_ store: AppStore) {
+        let refresh = store.accountRefreshTask
+        let notices = store.accountNoticesTask
+        let session = store.backendSession
         store.sessionGeneration = UUID()
         store.cancelAccountRefreshes()
-        store.backendSession.invalidateAndCancel(); ProfileOrdersProtocol.handler.set(nil)
+        addTeardownBlock {
+            // Cancellation is cooperative. Wait for the readers before invalidating their session.
+            _ = await refresh?.result
+            await notices?.value
+            session.invalidateAndCancel()
+            ProfileOrdersProtocol.handler.set(nil)
+        }
     }
     private func oldProfile() -> Decl {
         var d = Decl(); d.apply(.conservative); d.confirmed = true
