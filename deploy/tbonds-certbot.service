@@ -1,0 +1,8 @@
+[Unit]
+Description=Renew T-Bonds IP TLS certificate
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/tbonds-certbot/bin/certbot renew --quiet --config-dir /etc/tbonds-letsencrypt --work-dir /var/lib/tbonds-letsencrypt --logs-dir /var/log/tbonds-letsencrypt --deploy-hook "nginx -t && systemctl reload nginx"

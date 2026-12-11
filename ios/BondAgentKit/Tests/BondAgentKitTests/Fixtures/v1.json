@@ -1,0 +1,2875 @@
+{
+  "cases": [
+    {
+      "id": "PUT /v1/push/device",
+      "method": "PUT",
+      "path": "/v1/push/device",
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "id": "DELETE /v1/push/device",
+      "method": "DELETE",
+      "path": "/v1/push/device",
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "id": "POST /v1/accounts/{account_id}/test-alert",
+      "method": "POST",
+      "path": "/v1/accounts/{account_id}/test-alert",
+      "response": {
+        "event_id": "11111111111111111111111111111111",
+        "deliver_after": 1795608020
+      }
+    },
+    {
+      "id": "GET /v1/agent/alerts/{event_id}",
+      "method": "GET",
+      "path": "/v1/agent/alerts/{event_id}",
+      "response": {
+        "event": {
+          "id": "11111111111111111111111111111111",
+          "created_at": "2026-11-25T12:00:00Z",
+          "kind": "monitor_test",
+          "title": "Тестовое уведомление песочницы",
+          "text": "Проверка доставки",
+          "status": "info",
+          "instruments": [],
+          "actions": [],
+          "total_buy_rub": 0,
+          "total_sell_rub": 0
+        }
+      }
+    },
+    {
+      "id": "GET /v1/accounts/{account_id}/monitoring-settings",
+      "method": "GET",
+      "path": "/v1/accounts/{account_id}/monitoring-settings",
+      "response": {
+        "account_id": "account-contract",
+        "environment": "sandbox",
+        "revision": 0,
+        "updated_at": 0,
+        "settings": {
+          "enabled": false,
+          "categories": {
+            "orders": true,
+            "portfolio_risk": true,
+            "ratings": true,
+            "issuer_news": true,
+            "payments": true,
+            "free_cash": false,
+            "data_availability": true
+          },
+          "schedule": {
+            "portfolio_minutes": 15,
+            "orders_minutes": 2,
+            "news_minutes": 60,
+            "timezone": "Europe/Moscow",
+            "digest_enabled": false,
+            "digest_time": "09:00",
+            "quiet_hours_enabled": true,
+            "quiet_start": "22:00",
+            "quiet_end": "08:00"
+          },
+          "thresholds": {
+            "issuer_share_pct": 10,
+            "price_change_pct": 3,
+            "free_cash_rub": 10000,
+            "stale_after_minutes": 60,
+            "reminder_days": 7,
+            "cooldown_minutes": 60
+          },
+          "permissions": {
+            "analyze": false,
+            "prepare_proposals": false,
+            "daily_ai_budget_rub": 0
+          },
+          "push_enabled": false,
+          "hide_sensitive": true
+        },
+        "activation_status": "draft",
+        "background_active": false,
+        "push_available": false,
+        "confirmation_required": true,
+        "autonomous_trading": false,
+        "note": "Параметры сохраняются как черновик. Фоновая служба и push ещё не подключены."
+      }
+    },
+    {
+      "id": "PUT /v1/accounts/{account_id}/monitoring-settings",
+      "method": "PUT",
+      "path": "/v1/accounts/{account_id}/monitoring-settings",
+      "response": {
+        "account_id": "account-contract",
+        "environment": "production",
+        "revision": 1,
+        "updated_at": 1795000000,
+        "settings": {
+          "enabled": true,
+          "categories": {
+            "orders": true,
+            "portfolio_risk": true,
+            "ratings": true,
+            "issuer_news": true,
+            "payments": true,
+            "free_cash": false,
+            "data_availability": true
+          },
+          "schedule": {
+            "portfolio_minutes": 15,
+            "orders_minutes": 2,
+            "news_minutes": 60,
+            "timezone": "Asia/Vladivostok",
+            "digest_enabled": false,
+            "digest_time": "09:00",
+            "quiet_hours_enabled": true,
+            "quiet_start": "22:00",
+            "quiet_end": "08:00"
+          },
+          "thresholds": {
+            "issuer_share_pct": 10,
+            "price_change_pct": 3,
+            "free_cash_rub": 10000,
+            "stale_after_minutes": 60,
+            "reminder_days": 7,
+            "cooldown_minutes": 60
+          },
+          "permissions": {
+            "analyze": true,
+            "prepare_proposals": true,
+            "daily_ai_budget_rub": 50
+          },
+          "push_enabled": false,
+          "hide_sensitive": true
+        },
+        "activation_status": "draft",
+        "background_active": false,
+        "push_available": false,
+        "confirmation_required": true,
+        "autonomous_trading": false,
+        "note": "Параметры сохраняются как черновик. Фоновая служба и push ещё не подключены."
+      }
+    },
+    {
+      "id": "GET /v1/health",
+      "method": "GET",
+      "path": "/v1/health",
+      "response": {
+        "ok": true,
+        "sandbox": true,
+        "model": "openai/gpt-oss-120b:free",
+        "mcp_url": "https://sandbox-invest-public-api.tbank.ru/mcp",
+        "trading": "sandbox",
+        "production_trading": false,
+        "max_trade_amount_rub": 3000
+      }
+    },
+    {
+      "id": "POST /v1/auth/register",
+      "method": "POST",
+      "path": "/v1/auth/register",
+      "response": {
+        "token": "synthetic-token-not-a-secret",
+        "user": {
+          "id": "contract-user",
+          "username": "demo_contract"
+        }
+      }
+    },
+    {
+      "id": "POST /v1/auth/login",
+      "method": "POST",
+      "path": "/v1/auth/login",
+      "response": {
+        "token": "synthetic-token-not-a-secret",
+        "user": {
+          "id": "contract-user",
+          "username": "demo_contract"
+        }
+      }
+    },
+    {
+      "id": "GET /v1/auth/me",
+      "method": "GET",
+      "path": "/v1/auth/me",
+      "response": {
+        "user": {
+          "id": "contract-user",
+          "username": "demo_contract"
+        }
+      }
+    },
+    {
+      "id": "POST /v1/auth/logout",
+      "method": "POST",
+      "path": "/v1/auth/logout",
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "id": "GET /v1/state",
+      "method": "GET",
+      "path": "/v1/state",
+      "response": {
+        "revision": 0,
+        "state": null,
+        "updated_at": 0
+      }
+    },
+    {
+      "id": "PUT /v1/state",
+      "method": "PUT",
+      "path": "/v1/state",
+      "response": {
+        "revision": 1
+      }
+    },
+    {
+      "id": "GET /v1/chat/history",
+      "method": "GET",
+      "path": "/v1/chat/history",
+      "response": {
+        "revision": 1,
+        "messages": [
+          {
+            "id": "feeefd5a-62e7-46ec-99f6-a6b66e18f210",
+            "me": false,
+            "text": "Подготовил лимитную покупку.",
+            "created_at": 1794657500.25,
+            "order_id": "36464b63-1d3e-4d03-a877-3bad81a0bbfd"
+          },
+          {
+            "id": "078683e9-dad6-4d91-893c-be061e7283de",
+            "me": true,
+            "text": "Подбери облигации",
+            "created_at": 1794657600.25
+          },
+          {
+            "id": "6c9993cb-baf4-4193-8ecb-e50d92a3d373",
+            "me": false,
+            "text": "Подготовил подборку.",
+            "created_at": 1794657601.25,
+            "table": {
+              "id": "table-contract",
+              "title": "Подборка",
+              "columns": [
+                "Бумага",
+                "Цена",
+                "Подходит",
+                "Рейтинг"
+              ],
+              "rows": [
+                [
+                  "ОФЗ",
+                  95.5,
+                  true,
+                  null
+                ]
+              ],
+              "notes": "Данные примера",
+              "csv": "Бумага,Цена\nОФЗ,95.5",
+              "markdown": "| Бумага | Цена |\n| --- | --- |\n| ОФЗ | 95.5 |",
+              "csv_name": "table.csv",
+              "markdown_name": "table.md"
+            },
+            "basket": {
+              "request_id": "basket-contract",
+              "status": "pending",
+              "title": "Подборка",
+              "budget_rub": 2000,
+              "total_rub": 1900,
+              "cash_left_rub": 100,
+              "avg_yield_pct": 12.3,
+              "legs": [
+                {
+                  "instrument_id": "SU26241RMFS8_TQOB",
+                  "name": "ОФЗ",
+                  "isin": "RU000A000001",
+                  "rating": "AAA",
+                  "maturity": "2030-01-01",
+                  "yield_pct": 12.3,
+                  "price_pct": 95,
+                  "limit_price_pct": 94.5,
+                  "quantity": 2,
+                  "amount_rub": 1900,
+                  "status": "pending",
+                  "message": null
+                }
+              ],
+              "warnings": [
+                "Тестовая подборка"
+              ],
+              "top_up_rub": 2200,
+              "price_policy": "week_vwap",
+              "order_type": "ORDER_TYPE_LIMIT",
+              "environment": "sandbox"
+            },
+            "events": [],
+            "rebalance": {
+              "account_id": "account-contract",
+              "event": {
+                "id": "rebalance-contract",
+                "created_at": "2026-11-17T18:21:38Z",
+                "kind": "rebalance",
+                "title": "План ребалансировки",
+                "text": "Сводка ребалансировки: отправлена 1 заявка.",
+                "status": "confirmed",
+                "instruments": [
+                  {
+                    "name": "Биннофарм Групп 001Р-06",
+                    "logo": "binnopharmgrou.png",
+                    "logo_color": "#0B3A82"
+                  }
+                ],
+                "actions": [
+                  {
+                    "side": "sell",
+                    "name": "Биннофарм Групп 001Р-06",
+                    "instrument_id": "RU000A107E81_TQCB",
+                    "quantity": 601,
+                    "amount_rub": 605507.5,
+                    "logo": "binnopharmgrou.png",
+                    "logo_color": "#0B3A82",
+                    "status": "pending",
+                    "message": null
+                  }
+                ],
+                "total_sell_rub": 605507.5,
+                "total_buy_rub": 0
+              }
+            }
+          }
+        ],
+        "context": [
+          {
+            "role": "user",
+            "content": "Подбери облигации"
+          },
+          {
+            "role": "assistant",
+            "content": "Подготовил подборку."
+          }
+        ]
+      }
+    },
+    {
+      "id": "DELETE /v1/chat/history",
+      "method": "DELETE",
+      "path": "/v1/chat/history",
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "id": "GET /v1/model",
+      "method": "GET",
+      "path": "/v1/model",
+      "response": {
+        "selected": "openai/gpt-oss-120b:free",
+        "options": [
+          {
+            "id": "openai/gpt-oss-120b:free",
+            "paid": false
+          }
+        ],
+        "fallback": [
+          "openai/gpt-oss-20b:free"
+        ]
+      }
+    },
+    {
+      "id": "PUT /v1/model",
+      "method": "PUT",
+      "path": "/v1/model",
+      "response": {
+        "selected": "openai/gpt-oss-120b:free",
+        "options": [
+          {
+            "id": "openai/gpt-oss-120b:free",
+            "paid": false
+          }
+        ],
+        "fallback": [
+          "openai/gpt-oss-20b:free"
+        ]
+      }
+    },
+    {
+      "id": "GET /v1/accounts",
+      "method": "GET",
+      "path": "/v1/accounts",
+      "response": {
+        "selected": "sandbox-contract",
+        "accounts": [
+          {
+            "id": "sandbox-contract",
+            "name": "T-Bonds",
+            "balance": 12345.67
+          }
+        ],
+        "max_pay_in": 50000000
+      }
+    },
+    {
+      "id": "POST /v1/accounts",
+      "method": "POST",
+      "path": "/v1/accounts",
+      "response": {
+        "id": "sandbox-contract",
+        "selected": "sandbox-contract"
+      }
+    },
+    {
+      "id": "POST /v1/accounts/{account_id}/select",
+      "method": "POST",
+      "path": "/v1/accounts/{account_id}/select",
+      "response": {
+        "selected": "sandbox-contract"
+      }
+    },
+    {
+      "id": "POST /v1/accounts/{account_id}/pay-in",
+      "method": "POST",
+      "path": "/v1/accounts/{account_id}/pay-in",
+      "response": {
+        "balance": 12345.67
+      }
+    },
+    {
+      "id": "GET /v1/accounts/{account_id}/portfolio",
+      "method": "GET",
+      "path": "/v1/accounts/{account_id}/portfolio",
+      "response": {
+        "account_id": "sandbox-contract",
+        "total": 14261.17,
+        "bonds": 1915.5,
+        "currencies": 12345.67,
+        "expected_yield": 10.5,
+        "positions": [
+          {
+            "instrument_uid": "bond-uid",
+            "figi": "FIGI",
+            "ticker": "SU26241RMFS8",
+            "name": "ОФЗ",
+            "instrument_type": "bond",
+            "quantity": 2,
+            "current_price": 955.25,
+            "average_price": 950,
+            "expected_yield": 10.5,
+            "nkd": 2.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "GET /v1/accounts/{account_id}/overview",
+      "method": "GET",
+      "path": "/v1/accounts/{account_id}/overview",
+      "response": {
+        "account_id": "sandbox-contract",
+        "period": "month",
+        "total": 14261.17,
+        "cash": 12345.67,
+        "free_cash": 10345.67,
+        "bonds_value": 1915.5,
+        "invested": 1900,
+        "pnl": 10.5,
+        "pnl_pct": 0.55,
+        "change_period": 10.5,
+        "series": [
+          {
+            "t": "2026-11-14T12:00:00Z",
+            "value": 14250.67
+          },
+          {
+            "t": "2026-11-14T12:01:00.123+00:00",
+            "value": 14261.17
+          }
+        ],
+        "positions": [
+          {
+            "uid": "bond-uid",
+            "figi": "FIGI",
+            "ticker": "SU26241RMFS8",
+            "class_code": "TQOB",
+            "name": "ОФЗ",
+            "isin": "RU000A000001",
+            "logo": "ofz.png",
+            "logo_color": "#FFE733",
+            "quantity": 2,
+            "price": 955.25,
+            "nkd": 2.5,
+            "average_price": 950,
+            "value": 1915.5,
+            "pnl": 10.5,
+            "pnl_pct": 0.55,
+            "maturity": "2030-01-01",
+            "nominal": 1000,
+            "issuer": "ОФЗ",
+            "rating": null,
+            "sector": "Государство"
+          },
+          {
+            "uid": "corp-uid",
+            "figi": "FIGI2",
+            "ticker": "RU000A10DCF7",
+            "class_code": "TQCB",
+            "name": "ХК Новотранс 002Р-01",
+            "isin": "RU000A10DCF7",
+            "logo": "novotrans.png",
+            "logo_color": "#7EC8E3",
+            "quantity": 1,
+            "price": 992.9,
+            "nkd": 2.19,
+            "average_price": 994.3,
+            "value": 995.09,
+            "pnl": -1.4,
+            "pnl_pct": -0.14,
+            "maturity": "2028-10-16",
+            "nominal": 1000,
+            "issuer": "ХК Новотранс",
+            "rating": "A+",
+            "sector": "Транспорт"
+          }
+        ],
+        "issuers": [
+          {
+            "name": "Минфин России",
+            "value": 1915.5,
+            "share_pct": 13.43,
+            "over_limit": false
+          }
+        ],
+        "issuer_limit_pct": 10,
+        "other_assets": [
+          {
+            "uid": "share-uid",
+            "figi": "BBG004S68FR6",
+            "instrument_type": "share",
+            "ticker": "MTLRP",
+            "class_code": "TQBR",
+            "name": "Мечел - привилегированные акции",
+            "isin": "RU000A0JPV70",
+            "logo": "mechel.png",
+            "logo_color": "#000000",
+            "quantity": 10,
+            "price": 37.1,
+            "nkd": 0,
+            "average_price": 40,
+            "value": 371,
+            "pnl": -29,
+            "pnl_pct": -7.25,
+            "maturity": null,
+            "nominal": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "GET /v1/accounts/{account_id}/taxes",
+      "method": "GET",
+      "path": "/v1/accounts/{account_id}/taxes",
+      "response": {
+        "year": 2026,
+        "withheld_rub": 1905.0,
+        "coupon_tax_paid_rub": 1905.0,
+        "coupons_received_rub": 14650.0,
+        "forecast_coupons_rub": 113062.0,
+        "forecast_tax_rub": 14698.06,
+        "unrealized_gain_rub": 2150.4,
+        "unrealized_tax_rub": 279.55,
+        "rate_pct": 13.0,
+        "high_rate_pct": 15.0,
+        "threshold_rub": 2400000.0,
+        "positions": [
+          {
+            "name": "ХК Новотранс 001P-03",
+            "instrument_id": "RU000A105CM4_TQCB",
+            "logo": "novotrans.png",
+            "logo_color": "#4FA8D8",
+            "quantity": 86,
+            "gain_rub": 2400.0,
+            "gain_tax_rub": 312.0,
+            "coupons_rub": 2853.5,
+            "coupon_tax_rub": 370.96,
+            "coupons_by_year": [
+              {
+                "year": 2026,
+                "coupons_rub": 951.17
+              },
+              {
+                "year": 2027,
+                "coupons_rub": 1902.33
+              }
+            ]
+          },
+          {
+            "name": "ОФЗ 26238",
+            "instrument_id": null,
+            "logo": null,
+            "logo_color": null,
+            "quantity": 10,
+            "gain_rub": -249.6,
+            "gain_tax_rub": 0.0,
+            "coupons_rub": null,
+            "coupon_tax_rub": null
+          }
+        ],
+        "operations": [
+          {
+            "date": "2026-10-27T10:00:00Z",
+            "title": "Удержание налога по купонам",
+            "amount_rub": 1905.0
+          }
+        ],
+        "forecast_years": [
+          {
+            "year": 2026,
+            "coupons_rub": 9421.83
+          },
+          {
+            "year": 2027,
+            "coupons_rub": 103640.17
+          }
+        ],
+        "progressive_from_year": 2027,
+        "scale": [
+          {
+            "from_rub": 0.0,
+            "to_rub": 2400000.0,
+            "rate_pct": 13.0
+          },
+          {
+            "from_rub": 2400000.0,
+            "to_rub": 5000000.0,
+            "rate_pct": 15.0
+          },
+          {
+            "from_rub": 5000000.0,
+            "to_rub": 20000000.0,
+            "rate_pct": 18.0
+          },
+          {
+            "from_rub": 20000000.0,
+            "to_rub": 50000000.0,
+            "rate_pct": 20.0
+          },
+          {
+            "from_rub": 50000000.0,
+            "to_rub": null,
+            "rate_pct": 22.0
+          }
+        ],
+        "agent_rate_pct": 13.0,
+        "law_note": "Госдума приняла закон 24 ноября 2026 года. Новые ставки применяются к доходам с 1 января 2027 года.",
+        "realized_gain_rub": 310.0,
+        "sale_tax_paid_rub": 0.0
+      }
+    },
+    {
+      "id": "GET /v1/accounts/{account_id}/yield",
+      "method": "GET",
+      "path": "/v1/accounts/{account_id}/yield",
+      "response": {
+        "yield_pct": 17.4,
+        "after_tax_pct": 15.14,
+        "covered_pct": 96.5
+      }
+    },
+    {
+      "id": "GET /v1/declaration",
+      "method": "GET",
+      "path": "/v1/declaration",
+      "response": {
+        "declaration": {
+          "horizon_months": 24,
+          "amount_rub": 100000,
+          "max_drawdown_pct": 5,
+          "min_rating": "A-",
+          "excluded_sectors": [],
+          "max_issuer_share_pct": 10,
+          "min_issues": 10,
+          "liquidity_limit_pct_of_daily_turnover": 10,
+          "coupon_policy": "reinvest",
+          "switch_threshold_rub": 1000,
+          "qualified_investor": false,
+          "confirmed": false,
+          "assumptions": [],
+          "updated_at": "2026-11-17T00:00:00+00:00"
+        }
+      }
+    },
+    {
+      "id": "PUT /v1/declaration",
+      "method": "PUT",
+      "path": "/v1/declaration",
+      "response": {
+        "declaration": {
+          "horizon_months": 24,
+          "amount_rub": 100000,
+          "max_drawdown_pct": 5,
+          "min_rating": "A-",
+          "excluded_sectors": [],
+          "max_issuer_share_pct": 10,
+          "min_issues": 10,
+          "liquidity_limit_pct_of_daily_turnover": 10,
+          "coupon_policy": "reinvest",
+          "switch_threshold_rub": 1000,
+          "qualified_investor": false,
+          "confirmed": false,
+          "assumptions": [],
+          "updated_at": "2026-11-17T00:00:00+00:00"
+        }
+      }
+    },
+    {
+      "id": "GET /v1/declaration empty",
+      "method": "GET",
+      "path": "/v1/declaration",
+      "response": {
+        "declaration": null
+      }
+    },
+    {
+      "id": "POST /v1/chat",
+      "method": "POST",
+      "path": "/v1/chat",
+      "response": {
+        "reply": "Подготовил подборку.",
+        "events": [],
+        "table": {
+          "id": "table-contract",
+          "title": "Подборка",
+          "columns": [
+            "Бумага",
+            "Цена",
+            "Подходит",
+            "Рейтинг"
+          ],
+          "rows": [
+            [
+              "ОФЗ",
+              95.5,
+              true,
+              null
+            ]
+          ],
+          "notes": "Данные примера",
+          "csv": "Бумага,Цена\nОФЗ,95.5",
+          "markdown": "| Бумага | Цена |\n| --- | --- |\n| ОФЗ | 95.5 |",
+          "csv_name": "table.csv",
+          "markdown_name": "table.md",
+          "brands": [
+            {
+              "logo": "ofz.png",
+              "color": "#FFE733"
+            }
+          ]
+        },
+        "order": {
+          "request_id": "5ab56e22-24ad-4e55-b0fe-342f6741b127",
+          "account_id": "sandbox-contract",
+          "instrument_id": "SU26241RMFS8_TQOB",
+          "instrument_name": "ОФЗ 26241",
+          "quantity": 2,
+          "rationale": "По условиям пользователя",
+          "status": "pending",
+          "confirmation_code": "5AB56E22",
+          "price": "95.500000001",
+          "order_type": "ORDER_TYPE_LIMIT",
+          "price_type": "PRICE_TYPE_POINT",
+          "result": null,
+          "direction": "ORDER_DIRECTION_BUY"
+        },
+        "failed": false,
+        "context": [
+          {
+            "role": "user",
+            "content": "Подбери облигации"
+          },
+          {
+            "role": "assistant",
+            "content": "Подготовил подборку."
+          }
+        ],
+        "suggestion": "Сравни риски",
+        "basket": {
+          "request_id": "basket-contract",
+          "status": "pending",
+          "title": "Подборка",
+          "budget_rub": 2000,
+          "total_rub": 1900,
+          "cash_left_rub": 100,
+          "avg_yield_pct": 12.3,
+          "legs": [
+            {
+              "instrument_id": "SU26241RMFS8_TQOB",
+              "name": "ОФЗ",
+              "isin": "RU000A000001",
+              "rating": "AAA",
+              "maturity": "2030-01-01",
+              "yield_pct": 12.3,
+              "price_pct": 95,
+              "quantity": 2,
+              "amount_rub": 1900,
+              "status": "pending",
+              "message": null,
+              "logo": "ofz.png",
+              "logo_color": "#FFE733"
+            }
+          ],
+          "warnings": [
+            "Тестовая подборка"
+          ],
+          "order_type": "ORDER_TYPE_LIMIT"
+        },
+        "meter": {
+          "used": 80,
+          "capacity": 4000,
+          "percent": 2,
+          "trigger_pct": 80,
+          "compacted": false
+        },
+        "rebalance": {
+          "account_id": "account-contract",
+          "event": {
+            "id": "rebalance-contract",
+            "created_at": "2026-11-17T18:21:38Z",
+            "kind": "rebalance",
+            "title": "План ребалансировки",
+            "text": "Доля компании выше лимита 10% из вашего профиля. Предлагаю продать 601 шт. Биннофарм Групп 001Р-06 на 605 508 ₽ — доля снизится до 10,0%.",
+            "status": "new",
+            "instruments": [
+              {
+                "name": "Биннофарм Групп 001Р-06",
+                "logo": "binnopharmgrou.png",
+                "logo_color": "#0B3A82"
+              }
+            ],
+            "actions": [
+              {
+                "side": "sell",
+                "name": "Биннофарм Групп 001Р-06",
+                "instrument_id": "RU000A107E81_TQCB",
+                "quantity": 601,
+                "amount_rub": 605507.5,
+                "logo": "binnopharmgrou.png",
+                "logo_color": "#0B3A82",
+                "status": "pending",
+                "message": null
+              }
+            ],
+            "total_sell_rub": 605507.5,
+            "total_buy_rub": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "POST /v1/chat failed",
+      "method": "POST",
+      "path": "/v1/chat",
+      "response": {
+        "reply": "Источник данных недоступен.",
+        "failed": true,
+        "events": []
+      }
+    },
+    {
+      "id": "GET /v1/chat/suggestion",
+      "method": "GET",
+      "path": "/v1/chat/suggestion",
+      "response": {
+        "suggestion": "Сравни риски"
+      }
+    },
+    {
+      "id": "GET /v1/order",
+      "method": "GET",
+      "path": "/v1/order",
+      "response": {
+        "order": {
+          "request_id": "5ab56e22-24ad-4e55-b0fe-342f6741b127",
+          "account_id": "sandbox-contract",
+          "instrument_id": "SU26241RMFS8_TQOB",
+          "instrument_name": "ОФЗ 26241",
+          "quantity": 2,
+          "rationale": "По условиям пользователя",
+          "status": "pending",
+          "confirmation_code": "5AB56E22",
+          "price": "95.500000001",
+          "order_type": "ORDER_TYPE_LIMIT",
+          "price_type": "PRICE_TYPE_POINT",
+          "result": null
+        }
+      }
+    },
+    {
+      "id": "POST /v1/order/manual",
+      "method": "POST",
+      "path": "/v1/order/manual",
+      "response": {
+        "order": {
+          "request_id": "5ab56e22-24ad-4e55-b0fe-342f6741b127",
+          "account_id": "sandbox-contract",
+          "instrument_id": "SU26241RMFS8_TQOB",
+          "instrument_name": "ОФЗ 26241",
+          "quantity": 2,
+          "rationale": "По условиям пользователя",
+          "status": "pending",
+          "confirmation_code": "5AB56E22",
+          "price": "95.500000001",
+          "order_type": "ORDER_TYPE_LIMIT",
+          "price_type": "PRICE_TYPE_POINT",
+          "result": null
+        }
+      }
+    },
+    {
+      "id": "POST /v1/order/cancel",
+      "method": "POST",
+      "path": "/v1/order/cancel",
+      "response": {
+        "order": {
+          "request_id": "5ab56e22-24ad-4e55-b0fe-342f6741b127",
+          "account_id": "sandbox-contract",
+          "instrument_id": "SU26241RMFS8_TQOB",
+          "instrument_name": "ОФЗ 26241",
+          "quantity": 2,
+          "rationale": "По условиям пользователя",
+          "status": "pending",
+          "confirmation_code": "5AB56E22",
+          "price": "95.500000001",
+          "order_type": "ORDER_TYPE_LIMIT",
+          "price_type": "PRICE_TYPE_POINT",
+          "result": null
+        }
+      }
+    },
+    {
+      "id": "POST /v1/order/confirm",
+      "method": "POST",
+      "path": "/v1/order/confirm",
+      "response": {
+        "order": {
+          "request_id": "5ab56e22-24ad-4e55-b0fe-342f6741b127",
+          "account_id": "sandbox-contract",
+          "instrument_id": "SU26241RMFS8_TQOB",
+          "instrument_name": "ОФЗ 26241",
+          "quantity": 2,
+          "rationale": "По условиям пользователя",
+          "status": "pending",
+          "confirmation_code": "5AB56E22",
+          "price": "95.500000001",
+          "order_type": "ORDER_TYPE_LIMIT",
+          "price_type": "PRICE_TYPE_POINT",
+          "result": null
+        }
+      }
+    },
+    {
+      "id": "POST /v1/order/confirm failed",
+      "method": "POST",
+      "path": "/v1/order/confirm",
+      "response": {
+        "order": {
+          "request_id": "5ab56e22-24ad-4e55-b0fe-342f6741b127",
+          "account_id": "sandbox-contract",
+          "instrument_id": "SU26241RMFS8_TQOB",
+          "instrument_name": "ОФЗ 26241",
+          "quantity": 2,
+          "rationale": "По условиям пользователя",
+          "status": "failed",
+          "confirmation_code": "5AB56E22",
+          "price": "95.500000001",
+          "order_type": "ORDER_TYPE_LIMIT",
+          "price_type": "PRICE_TYPE_POINT",
+          "result": null
+        },
+        "error": "Источник недоступен"
+      }
+    },
+    {
+      "id": "GET /v1/order empty",
+      "method": "GET",
+      "path": "/v1/order",
+      "response": {
+        "order": null
+      }
+    },
+    {
+      "id": "POST /v1/order/estimate",
+      "method": "POST",
+      "path": "/v1/order/estimate",
+      "response": {
+        "estimate": {
+          "commission": {
+            "units": "2",
+            "nano": 500000000
+          },
+          "currency": "rub"
+        }
+      }
+    },
+    {
+      "id": "GET /v1/basket",
+      "method": "GET",
+      "path": "/v1/basket",
+      "response": {
+        "basket": {
+          "request_id": "basket-contract",
+          "status": "pending",
+          "title": "Подборка",
+          "budget_rub": 2000,
+          "total_rub": 1900,
+          "cash_left_rub": 100,
+          "avg_yield_pct": 12.3,
+          "legs": [
+            {
+              "instrument_id": "SU26241RMFS8_TQOB",
+              "name": "ОФЗ",
+              "isin": "RU000A000001",
+              "rating": "AAA",
+              "maturity": "2030-01-01",
+              "yield_pct": 12.3,
+              "price_pct": 95,
+              "quantity": 2,
+              "amount_rub": 1900,
+              "status": "pending",
+              "message": null
+            }
+          ],
+          "warnings": [
+            "Тестовая подборка"
+          ],
+          "order_type": "ORDER_TYPE_LIMIT"
+        }
+      }
+    },
+    {
+      "id": "POST /v1/basket/confirm",
+      "method": "POST",
+      "path": "/v1/basket/confirm",
+      "response": {
+        "basket": {
+          "request_id": "basket-contract",
+          "status": "pending",
+          "title": "Подборка",
+          "budget_rub": 2000,
+          "total_rub": 1900,
+          "cash_left_rub": 100,
+          "avg_yield_pct": 12.3,
+          "legs": [
+            {
+              "instrument_id": "SU26241RMFS8_TQOB",
+              "name": "ОФЗ",
+              "isin": "RU000A000001",
+              "rating": "AAA",
+              "maturity": "2030-01-01",
+              "yield_pct": 12.3,
+              "price_pct": 95,
+              "quantity": 2,
+              "amount_rub": 1900,
+              "status": "pending",
+              "message": null
+            }
+          ],
+          "warnings": [
+            "Тестовая подборка"
+          ],
+          "order_type": "ORDER_TYPE_LIMIT"
+        }
+      }
+    },
+    {
+      "id": "POST /v1/basket/cancel",
+      "method": "POST",
+      "path": "/v1/basket/cancel",
+      "response": {
+        "basket": {
+          "request_id": "basket-contract",
+          "status": "pending",
+          "title": "Подборка",
+          "budget_rub": 2000,
+          "total_rub": 1900,
+          "cash_left_rub": 100,
+          "avg_yield_pct": 12.3,
+          "legs": [
+            {
+              "instrument_id": "SU26241RMFS8_TQOB",
+              "name": "ОФЗ",
+              "isin": "RU000A000001",
+              "rating": "AAA",
+              "maturity": "2030-01-01",
+              "yield_pct": 12.3,
+              "price_pct": 95,
+              "quantity": 2,
+              "amount_rub": 1900,
+              "status": "pending",
+              "message": null
+            }
+          ],
+          "warnings": [
+            "Тестовая подборка"
+          ],
+          "order_type": "ORDER_TYPE_LIMIT"
+        }
+      }
+    },
+    {
+      "id": "GET /v1/basket empty",
+      "method": "GET",
+      "path": "/v1/basket",
+      "response": {
+        "basket": null
+      }
+    },
+    {
+      "id": "GET /v1/portfolio/reminders",
+      "method": "GET",
+      "path": "/v1/portfolio/reminders",
+      "response": {
+        "reminders": [
+          {
+            "id": "reminder1",
+            "date": "2026-11-18",
+            "days_left": 4,
+            "kind": "maturity",
+            "instrument_id": "bond-uid",
+            "name": "ОФЗ",
+            "quantity": 2,
+            "title": "Погашение",
+            "text": "Погашение через 4 дня",
+            "action": "Расскажи о погашении"
+          }
+        ]
+      }
+    },
+    {
+      "id": "GET /v1/orders/active",
+      "method": "GET",
+      "path": "/v1/orders/active",
+      "response": {
+        "orders": [
+          {
+            "id": "stop-order",
+            "instrument": "ВИС ФИНАНС БО-П13",
+            "mode": "Стоп-лимит",
+            "status": "STOP_ORDER_STATUS_ACTIVE",
+            "lots": "1",
+            "executed": "0",
+            "price": "800",
+            "direction": "ORDER_DIRECTION_BUY",
+            "currency": "rub",
+            "logo": "vis.png",
+            "logo_color": "#000000",
+            "quantity": 1,
+            "kind": "stop",
+            "stop_price": "8000",
+            "accrued_rub": 3.16,
+            "code": "RU000A10FJ16",
+            "instrument_id": "RU000A10FJ16_TQCB"
+          },
+          {
+            "id": "exchange-order",
+            "instrument": "SU26241RMFS8_TQOB",
+            "mode": "Лимитная",
+            "status": "NEW",
+            "lots": "2",
+            "executed": "0",
+            "price": "95.500000001",
+            "direction": "ORDER_DIRECTION_BUY",
+            "currency": "rub",
+            "logo": "ofz.png",
+            "logo_color": "#FFE733",
+            "quantity": 2,
+            "accrued_rub": 5.5,
+            "code": "RU000A1038V6",
+            "instrument_id": "SU26241RMFS8_TQOB"
+          }
+        ]
+      }
+    },
+    {
+      "id": "GET /v1/orders/{order_id}/state",
+      "method": "GET",
+      "path": "/v1/orders/{order_id}/state",
+      "response": {
+        "state": {
+          "orderId": "exchange-order",
+          "lotsExecuted": "0",
+          "commission": null
+        }
+      }
+    },
+    {
+      "id": "GET /v1/orders/{order_id}/change-form",
+      "method": "GET",
+      "path": "/v1/orders/{order_id}/change-form",
+      "response": {
+        "order_id": "exchange-order",
+        "instrument": "ОФЗ 26241",
+        "direction": "ORDER_DIRECTION_BUY",
+        "lots": 2,
+        "lot_size": 1,
+        "price": "95.5",
+        "price_type": "PRICE_TYPE_POINT",
+        "price_unit": "% номинала",
+        "price_step": "0.01",
+        "nominal_rub": 1000.0,
+        "logo": "ofz.png",
+        "logo_color": "#FFE733",
+        "last_price": "95.62",
+        "buy_money_rub": 4085.0,
+        "sell_max_lots": null
+      }
+    },
+    {
+      "id": "POST /v1/orders/{order_id}/replace",
+      "method": "POST",
+      "path": "/v1/orders/{order_id}/replace",
+      "response": {
+        "state": {
+          "orderId": "exchange-order",
+          "lotsExecuted": "0",
+          "commission": null
+        }
+      }
+    },
+    {
+      "id": "POST /v1/orders/{order_id}/cancel",
+      "method": "POST",
+      "path": "/v1/orders/{order_id}/cancel",
+      "response": {
+        "state": {
+          "orderId": "exchange-order",
+          "lotsExecuted": "0",
+          "commission": null
+        }
+      }
+    },
+    {
+      "id": "POST /v1/stop-orders/{order_id}/cancel",
+      "method": "POST",
+      "path": "/v1/stop-orders/{order_id}/cancel",
+      "response": {
+        "state": {
+          "orderId": "exchange-order",
+          "lotsExecuted": "0",
+          "commission": null
+        }
+      }
+    },
+    {
+      "id": "GET /v1/orders/history",
+      "method": "GET",
+      "path": "/v1/orders/history",
+      "response": {
+        "orders": [
+          {
+            "request_id": "5ab56e22-24ad-4e55-b0fe-342f6741b127",
+            "time": "2026-11-14T12:00:00+00:00",
+            "instrument_name": "ОФЗ",
+            "instrument_id": "SU26241RMFS8_TQOB",
+            "mode": "Лимитная",
+            "quantity": 2,
+            "price": "95.500000001",
+            "status": "submitted",
+            "exchange_id": "exchange-order",
+            "result": {
+              "orderId": "exchange-order"
+            },
+            "direction": "ORDER_DIRECTION_BUY",
+            "logo": "ofz.png",
+            "logo_color": "#FFE733"
+          }
+        ],
+        "deals": [
+          {
+            "id": "deal1",
+            "time": "2026-11-17T00:00:00Z",
+            "kind": "Покупка",
+            "name": "ОФЗ",
+            "logo": "ofz.png",
+            "logo_color": "#FFE733",
+            "quantity": 2,
+            "amount": -1915.5,
+            "category": "trade",
+            "instrument_type": "bond",
+            "lots": 2,
+            "price": 955.0,
+            "accrued_rub": 5.5,
+            "fee_rub": 2.87,
+            "trades": [
+              {
+                "time": "2026-11-17T00:00:00Z",
+                "quantity": 2,
+                "price": 955.0
+              }
+            ]
+          },
+          {
+            "id": "deal-sell",
+            "time": "2026-11-21T10:15:00Z",
+            "kind": "Продажа",
+            "name": "ОФЗ",
+            "logo": "ofz.png",
+            "logo_color": "#FFE733",
+            "quantity": 1,
+            "amount": 957.0,
+            "category": "trade",
+            "instrument_type": "bond",
+            "lots": 1,
+            "result_rub": -0.75,
+            "result_pct": 0.08
+          },
+          {
+            "id": "deal-topup",
+            "time": "2026-11-19T16:40:00Z",
+            "kind": "Пополнение",
+            "name": null,
+            "logo": null,
+            "logo_color": null,
+            "icon": "money_in",
+            "quantity": 0,
+            "amount": 1100,
+            "category": "money_in"
+          }
+        ]
+      }
+    },
+    {
+      "id": "GET /v1/knowledge",
+      "method": "GET",
+      "path": "/v1/knowledge",
+      "response": {
+        "stats": {
+          "documents": 1,
+          "chunks": 3,
+          "backend": "Qdrant"
+        },
+        "documents": [
+          {
+            "title": "Рейтинг",
+            "url": "https://example.org/report"
+          }
+        ]
+      }
+    },
+    {
+      "id": "POST /v1/knowledge/search",
+      "method": "POST",
+      "path": "/v1/knowledge/search",
+      "response": {
+        "results": [
+          {
+            "title": "Рейтинг",
+            "score": 0.85,
+            "excerpt": "AAA",
+            "url": "https://example.org/report"
+          }
+        ]
+      }
+    },
+    {
+      "id": "GET /v1/knowledge/chunks",
+      "method": "GET",
+      "path": "/v1/knowledge/chunks",
+      "response": {
+        "chunks": [
+          {
+            "id": "chunk1",
+            "title": "Рейтинг",
+            "agency": "АКРА",
+            "excerpt": "AAA",
+            "url": "https://example.org/report"
+          }
+        ]
+      }
+    },
+    {
+      "id": "POST /v1/chat/attachments",
+      "method": "POST",
+      "path": "/v1/chat/attachments",
+      "request": {
+        "id": "68214bd5-a054-4e00-b2fa-3cca46a0ea5f",
+        "filename": "Portfolio.csv",
+        "mime_type": "text/csv",
+        "content_base64": "Qm9uZCxRdHkKQSwyCkIsNAo="
+      },
+      "response": {
+        "id": "68214bd5-a054-4e00-b2fa-3cca46a0ea5f",
+        "text": "Portfolio.csv",
+        "me": true,
+        "created_at": 1796431200.0,
+        "attachment": {
+          "document_id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "filename": "Portfolio.csv",
+          "mime_type": "text/csv",
+          "size_bytes": 22,
+          "pages": 0,
+          "rows": 2
+        }
+      }
+    },
+    {
+      "id": "GET /v1/chat/attachments/{id}",
+      "method": "GET",
+      "path": "/v1/chat/attachments/{id}",
+      "response": {
+        "filename": "Portfolio.csv",
+        "mime_type": "text/csv",
+        "content_base64": "Qm9uZCxRdHkKQSwyCkIsNAo="
+      }
+    },
+    {
+      "id": "POST /v1/knowledge/documents",
+      "method": "POST",
+      "path": "/v1/knowledge/documents",
+      "response": {
+        "document_id": "document1",
+        "chunks": 3,
+        "pages": null,
+        "rows": 2,
+        "columns": 4
+      }
+    },
+    {
+      "id": "POST /v1/knowledge/text",
+      "method": "POST",
+      "path": "/v1/knowledge/text",
+      "response": {
+        "document_id": "document1",
+        "chunks": 3,
+        "pages": null,
+        "rows": 2,
+        "columns": 4
+      }
+    },
+    {
+      "id": "GET /v1/diagnostics/mcp",
+      "method": "GET",
+      "path": "/v1/diagnostics/mcp",
+      "response": {
+        "allowed": 1,
+        "blocked": 1,
+        "tools": [
+          {
+            "name": "read",
+            "description": "Чтение",
+            "allowed": true,
+            "reason": ""
+          },
+          {
+            "name": "trade",
+            "description": "Заявка",
+            "allowed": false,
+            "reason": "Нужно подтверждение"
+          }
+        ]
+      }
+    },
+    {
+      "id": "POST /v1/declaration/confirm",
+      "method": "POST",
+      "path": "/v1/declaration/confirm",
+      "response": {
+        "declaration": {
+          "horizon_months": 24,
+          "amount_rub": 100000,
+          "max_drawdown_pct": 5,
+          "min_rating": "A-",
+          "excluded_sectors": [],
+          "max_issuer_share_pct": 10,
+          "min_issues": 10,
+          "liquidity_limit_pct_of_daily_turnover": 10,
+          "coupon_policy": "reinvest",
+          "switch_threshold_rub": 1000,
+          "qualified_investor": false,
+          "confirmed": true,
+          "assumptions": [],
+          "updated_at": "2026-11-17T00:00:00+00:00"
+        }
+      }
+    },
+    {
+      "id": "GET /v1/portfolio/constructor",
+      "method": "GET",
+      "path": "/v1/portfolio/constructor",
+      "response": {
+        "horizon_months": 36,
+        "term_months": 24,
+        "yield_min_pct": 15.6,
+        "yield_max_pct": 18.9,
+        "yield_profile_pct": 18.4,
+        "limits": [
+          {
+            "label": "Рейтинг бумаг",
+            "value": "не ниже A+"
+          },
+          {
+            "label": "Срок",
+            "value": "до 2 лет"
+          },
+          {
+            "label": "На одну компанию",
+            "value": "до 1 001 ₽"
+          },
+          {
+            "label": "Компаний не проходит",
+            "value": "38 из 52"
+          }
+        ],
+        "limits_hint": "Чтобы поднять максимум, увеличьте лимит на одну компанию в профиле или пополните счёт."
+      }
+    },
+    {
+      "id": "POST /v1/portfolio/build",
+      "method": "POST",
+      "path": "/v1/portfolio/build",
+      "response": {
+        "reply": "Портфель собран",
+        "cash": 2000,
+        "market_closed": false,
+        "basket": {
+          "request_id": "basket-contract",
+          "status": "pending",
+          "title": "Подборка",
+          "budget_rub": 2000,
+          "total_rub": 1900,
+          "cash_left_rub": 100,
+          "avg_yield_pct": 12.3,
+          "legs": [
+            {
+              "instrument_id": "SU26241RMFS8_TQOB",
+              "name": "ОФЗ",
+              "isin": "RU000A000001",
+              "rating": "AAA",
+              "maturity": "2030-01-01",
+              "yield_pct": 12.3,
+              "price_pct": 95,
+              "quantity": 2,
+              "amount_rub": 1900,
+              "status": "pending",
+              "message": null,
+              "logo": "ofz.png",
+              "logo_color": "#FFE733"
+            }
+          ],
+          "warnings": [
+            "Тестовая подборка"
+          ],
+          "order_type": "ORDER_TYPE_LIMIT"
+        }
+      }
+    },
+    {
+      "id": "GET /v1/readiness",
+      "method": "GET",
+      "path": "/v1/readiness",
+      "response": {
+        "market_open": true,
+        "now_msk": "2026-11-17T12:00:00+03:00",
+        "window_msk": "будни 10:00–18:40",
+        "next_window_msk": "2026-11-18T10:00:00+03:00",
+        "ready": true,
+        "checks": {
+          "model_key": true,
+          "t_invest_token": true,
+          "account_selected": true,
+          "owner_confirmed": true,
+          "production_limit": true
+        },
+        "trading": "sandbox",
+        "max_trade_amount_rub": 3000,
+        "note": "Проверка"
+      }
+    },
+    {
+      "id": "GET /v1/trading-mode",
+      "method": "GET",
+      "path": "/v1/trading-mode",
+      "response": {
+        "selected": "sandbox",
+        "options": [
+          {
+            "id": "sandbox",
+            "label": "Песочница",
+            "enabled": true,
+            "reason": ""
+          },
+          {
+            "id": "production",
+            "label": "Реальный счёт",
+            "enabled": false,
+            "reason": "На сервере не настроен отдельный токен реального счёта"
+          }
+        ],
+        "production_trading": false,
+        "max_trade_amount_rub": 10000,
+        "confirmation_required": true
+      }
+    },
+    {
+      "id": "PUT /v1/trading-mode",
+      "method": "PUT",
+      "path": "/v1/trading-mode",
+      "response": {
+        "selected": "sandbox",
+        "options": [
+          {
+            "id": "sandbox",
+            "label": "Песочница",
+            "enabled": true,
+            "reason": ""
+          },
+          {
+            "id": "production",
+            "label": "Реальный счёт",
+            "enabled": false,
+            "reason": "На сервере не настроен отдельный токен реального счёта"
+          }
+        ],
+        "production_trading": false,
+        "max_trade_amount_rub": 10000,
+        "confirmation_required": true
+      }
+    },
+    {
+      "id": "POST /v1/profile/instructions",
+      "method": "POST",
+      "path": "/v1/profile/instructions",
+      "response": {
+        "declaration": {
+          "horizon_months": 36,
+          "amount_rub": 300000,
+          "max_drawdown_pct": 5,
+          "min_rating": "AA-",
+          "excluded_sectors": [],
+          "max_issuer_share_pct": 10,
+          "min_issues": 10,
+          "liquidity_limit_pct_of_daily_turnover": 10,
+          "coupon_policy": "reinvest",
+          "switch_threshold_rub": 1000,
+          "qualified_investor": false,
+          "confirmed": true,
+          "assumptions": [],
+          "updated_at": "2026-11-17T00:00:00+00:00",
+          "min_gov_share_pct": 0,
+          "max_gov_share_pct": 100,
+          "buy_price_mode": "market",
+          "profile_type": "moderate_conservative",
+          "risk_level": 2,
+          "answers": {
+            "goal": [
+              "income"
+            ],
+            "experience": [
+              "bonds",
+              "stocks"
+            ]
+          },
+          "instructions": [
+            {
+              "id": "a1b2c3d4e5f6",
+              "text": "Купоны реинвестируй",
+              "created_at": "2026-11-17T00:00:00+00:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "DELETE /v1/profile/instructions/{instruction_id}",
+      "method": "DELETE",
+      "path": "/v1/profile/instructions/{instruction_id}",
+      "response": {
+        "declaration": {
+          "horizon_months": 36,
+          "amount_rub": 300000,
+          "max_drawdown_pct": 5,
+          "min_rating": "AA-",
+          "excluded_sectors": [],
+          "max_issuer_share_pct": 10,
+          "min_issues": 10,
+          "liquidity_limit_pct_of_daily_turnover": 10,
+          "coupon_policy": "reinvest",
+          "switch_threshold_rub": 1000,
+          "qualified_investor": false,
+          "confirmed": true,
+          "assumptions": [],
+          "updated_at": "2026-11-17T00:00:00+00:00",
+          "min_gov_share_pct": 0,
+          "max_gov_share_pct": 100,
+          "buy_price_mode": "market",
+          "profile_type": "moderate_conservative",
+          "risk_level": 2,
+          "answers": {
+            "goal": [
+              "income"
+            ],
+            "experience": [
+              "bonds",
+              "stocks"
+            ]
+          },
+          "instructions": []
+        }
+      }
+    },
+    {
+      "id": "GET /v1/agent/news-archive",
+      "method": "GET",
+      "path": "/v1/agent/news-archive",
+      "response": {
+        "items": [
+          {
+            "id": "5f2a9c1e7b3d4a6f8c0e1b2d",
+            "title": "«Эксперт РА» подтвердил кредитный рейтинг АФК «Система»",
+            "source": "Эксперт РА",
+            "url": "https://raexpert.ru/releases/2026/nov16c",
+            "published_at": "2026-11-15T21:00:00+00:00",
+            "issuers": [
+              {
+                "name": "АФК Система",
+                "isin": "RU000A10BY94"
+              }
+            ],
+            "facts": [
+              {
+                "label": "Источник",
+                "value": "Эксперт РА"
+              },
+              {
+                "label": "Эмитент",
+                "value": "АФК Система"
+              },
+              {
+                "label": "Спред к ОФЗ",
+                "value": "172 б.п."
+              },
+              {
+                "label": "За пять сессий",
+                "value": "+31 б.п."
+              },
+              {
+                "label": "Дата торгов",
+                "value": "27.11.2026"
+              }
+            ]
+          },
+          {
+            "id": "0c4e8a2f6b1d9e3a7c5f0b8d",
+            "title": "О порядке приобретения облигаций ПАО «Ростелеком»",
+            "source": "Московская биржа",
+            "url": null,
+            "published_at": "2026-11-10T14:57:33+00:00",
+            "issuers": [
+              {
+                "name": "Ростелеком",
+                "isin": "RU000A10BG13"
+              },
+              {
+                "name": "",
+                "isin": "RU000A10ZZZ0"
+              }
+            ],
+            "facts": [
+              {
+                "label": "Источник",
+                "value": "Московская биржа"
+              },
+              {
+                "label": "Эмитент",
+                "value": "Ростелеком"
+              }
+            ]
+          }
+        ],
+        "checked_at": "2026-11-30T02:00:00+00:00",
+        "processed": 143,
+        "days": 30
+      }
+    },
+    {
+      "id": "GET /v1/agent/feed",
+      "method": "GET",
+      "path": "/v1/agent/feed",
+      "response": {
+        "events": [
+          {
+            "id": "6d27c0de",
+            "created_at": "2026-11-17T18:21:38Z",
+            "kind": "issuer_limit",
+            "title": "Биннофарм Групп — 70,5% счёта",
+            "text": "Доля компании выше лимита 10% из вашего профиля. Предлагаю продать 601 шт. Биннофарм Групп 001Р-06 на 605 508 ₽ — доля снизится до 10,0%.",
+            "status": "new",
+            "instruments": [
+              {
+                "name": "Биннофарм Групп 001Р-06",
+                "logo": "binnopharmgrou.png",
+                "logo_color": "#0B3A82"
+              }
+            ],
+            "actions": [
+              {
+                "side": "sell",
+                "name": "Биннофарм Групп 001Р-06",
+                "instrument_id": "RU000A107E81_TQCB",
+                "quantity": 601,
+                "amount_rub": 605507.5,
+                "logo": "binnopharmgrou.png",
+                "logo_color": "#0B3A82",
+                "status": "pending",
+                "message": null
+              }
+            ],
+            "total_sell_rub": 605507.5,
+            "total_buy_rub": 0,
+            "facts": [
+              {
+                "label": "Доля компании",
+                "value": "70,5%"
+              },
+              {
+                "label": "Лимит в профиле",
+                "value": "10%"
+              },
+              {
+                "label": "После продажи",
+                "value": "10,0%"
+              }
+            ],
+            "source_title": null,
+            "source_url": null
+          },
+          {
+            "id": "0ffe77aa",
+            "created_at": "2026-11-17T18:21:38Z",
+            "kind": "offer",
+            "title": "Оферта по Новые Технологии БО-02 — 05.12.2026",
+            "text": "Через 18 дней можно предъявить бумагу к выкупу по номиналу.",
+            "status": "info",
+            "instruments": [
+              {
+                "name": "Новые Технологии БО-02",
+                "logo": null,
+                "logo_color": null
+              }
+            ],
+            "actions": [],
+            "total_sell_rub": 0,
+            "total_buy_rub": 0
+          },
+          {
+            "id": "5a1c09e4",
+            "created_at": "2026-11-17T15:02:11Z",
+            "kind": "issuer_news",
+            "title": "Биннофарм Групп выплатила купон по облигациям",
+            "text": "Финмаркет\nБиннофарм Групп 001Р-06 (RU000A107E81). На закрытие 2026-11-16 спред к ОФЗ сопоставимой дюрации 172 б.п., изменение за пять сессий +31 б.п.\nhttps://www.finmarket.ru/news/12",
+            "status": "info",
+            "instruments": [
+              {
+                "name": "Биннофарм Групп 001Р-06",
+                "logo": "binnopharmgrou.png",
+                "logo_color": "#0B3A82"
+              }
+            ],
+            "actions": [],
+            "total_sell_rub": 0,
+            "total_buy_rub": 0,
+            "facts": [
+              {
+                "label": "Источник",
+                "value": "Финмаркет"
+              },
+              {
+                "label": "Спред к ОФЗ",
+                "value": "172 б.п."
+              },
+              {
+                "label": "За пять сессий",
+                "value": "+31 б.п."
+              },
+              {
+                "label": "Дата торгов",
+                "value": "16.11.2026"
+              }
+            ],
+            "source_title": "Финмаркет",
+            "source_url": "https://www.finmarket.ru/news/12"
+          }
+        ],
+        "checked_at": "2026-11-17T18:21:40Z",
+        "new_count": 1
+      }
+    },
+    {
+      "id": "POST /v1/agent/check",
+      "method": "POST",
+      "path": "/v1/agent/check",
+      "response": {
+        "events": [
+          {
+            "id": "6d27c0de",
+            "created_at": "2026-11-17T18:21:38Z",
+            "kind": "issuer_limit",
+            "title": "Биннофарм Групп — 70,5% счёта",
+            "text": "Доля компании выше лимита 10% из вашего профиля. Предлагаю продать 601 шт. Биннофарм Групп 001Р-06 на 605 508 ₽ — доля снизится до 10,0%.",
+            "status": "new",
+            "instruments": [
+              {
+                "name": "Биннофарм Групп 001Р-06",
+                "logo": "binnopharmgrou.png",
+                "logo_color": "#0B3A82"
+              }
+            ],
+            "actions": [
+              {
+                "side": "sell",
+                "name": "Биннофарм Групп 001Р-06",
+                "instrument_id": "RU000A107E81_TQCB",
+                "quantity": 601,
+                "amount_rub": 605507.5,
+                "logo": "binnopharmgrou.png",
+                "logo_color": "#0B3A82",
+                "status": "pending",
+                "message": null
+              }
+            ],
+            "total_sell_rub": 605507.5,
+            "total_buy_rub": 0
+          },
+          {
+            "id": "0ffe77aa",
+            "created_at": "2026-11-17T18:21:38Z",
+            "kind": "offer",
+            "title": "Оферта по Новые Технологии БО-02 — 05.12.2026",
+            "text": "Через 18 дней можно предъявить бумагу к выкупу по номиналу.",
+            "status": "info",
+            "instruments": [
+              {
+                "name": "Новые Технологии БО-02",
+                "logo": null,
+                "logo_color": null
+              }
+            ],
+            "actions": [],
+            "total_sell_rub": 0,
+            "total_buy_rub": 0
+          }
+        ],
+        "checked_at": "2026-11-17T18:21:40Z",
+        "new_count": 1
+      }
+    },
+    {
+      "id": "POST /v1/agent/events/{event_id}/confirm",
+      "method": "POST",
+      "path": "/v1/agent/events/{event_id}/confirm",
+      "response": {
+        "event": {
+          "id": "6d27c0de",
+          "created_at": "2026-11-17T18:21:38Z",
+          "kind": "issuer_limit",
+          "title": "Биннофарм Групп — 70,5% счёта",
+          "text": "Доля компании выше лимита 10% из вашего профиля. Предлагаю продать 601 шт. Биннофарм Групп 001Р-06 на 605 508 ₽ — доля снизится до 10,0%.",
+          "status": "confirmed",
+          "instruments": [
+            {
+              "name": "Биннофарм Групп 001Р-06",
+              "logo": "binnopharmgrou.png",
+              "logo_color": "#0B3A82"
+            }
+          ],
+          "actions": [
+            {
+              "side": "sell",
+              "name": "Биннофарм Групп 001Р-06",
+              "instrument_id": "RU000A107E81_TQCB",
+              "quantity": 601,
+              "amount_rub": 605507.5,
+              "logo": "binnopharmgrou.png",
+              "logo_color": "#0B3A82",
+              "status": "submitted",
+              "message": null
+            }
+          ],
+          "total_sell_rub": 605507.5,
+          "total_buy_rub": 0
+        }
+      }
+    },
+    {
+      "id": "POST /v1/agent/events/{event_id}/dismiss",
+      "method": "POST",
+      "path": "/v1/agent/events/{event_id}/dismiss",
+      "response": {
+        "event": {
+          "id": "6d27c0de",
+          "created_at": "2026-11-17T18:21:38Z",
+          "kind": "issuer_limit",
+          "title": "Биннофарм Групп — 70,5% счёта",
+          "text": "Доля компании выше лимита 10% из вашего профиля. Предлагаю продать 601 шт. Биннофарм Групп 001Р-06 на 605 508 ₽ — доля снизится до 10,0%.",
+          "status": "dismissed",
+          "instruments": [
+            {
+              "name": "Биннофарм Групп 001Р-06",
+              "logo": "binnopharmgrou.png",
+              "logo_color": "#0B3A82"
+            }
+          ],
+          "actions": [
+            {
+              "side": "sell",
+              "name": "Биннофарм Групп 001Р-06",
+              "instrument_id": "RU000A107E81_TQCB",
+              "quantity": 601,
+              "amount_rub": 605507.5,
+              "logo": "binnopharmgrou.png",
+              "logo_color": "#0B3A82",
+              "status": "pending",
+              "message": null
+            }
+          ],
+          "total_sell_rub": 605507.5,
+          "total_buy_rub": 0
+        }
+      }
+    },
+    {
+      "id": "GET /v1/bond-news",
+      "method": "GET",
+      "path": "/v1/bond-news",
+      "response": {
+        "articles": [
+          {
+            "id": "news-synthetic-1",
+            "title": "Ключевая ставка и рынок облигаций",
+            "summary": "Синтетическая публикация для проверки контракта.",
+            "url": "https://www.cbr.ru/press/",
+            "source": "Банк России",
+            "published_at": "2026-11-16T10:00:00+00:00",
+            "topic": "Ставка",
+            "bonds": [
+              {
+                "name": "ОФЗ 26241",
+                "ticker": "SU26241RMFS8",
+                "relation": "Общерыночная связь через ставки",
+                "market": {
+                  "benchmark": "RGBI",
+                  "correlation": 0.731,
+                  "observations": 30,
+                  "from_date": "2026-10-01",
+                  "to_date": "2026-11-17",
+                  "reaction": {
+                    "from_date": "2026-11-13",
+                    "to_date": "2026-11-17",
+                    "price_change_pct": 0.28,
+                    "benchmark_change_pct": 0.12,
+                    "excess_change_pp": 0.16
+                  },
+                  "note": ""
+                }
+              }
+            ],
+            "importance_reason": "Решение по ключевой ставке"
+          }
+        ],
+        "sources": [
+          {
+            "source": "Банк России",
+            "available": true,
+            "fetched_at": "2026-11-18T12:00:00+00:00",
+            "error": null
+          },
+          {
+            "source": "Московская биржа",
+            "available": false,
+            "fetched_at": null,
+            "error": "Источник временно недоступен"
+          }
+        ],
+        "portfolio_note": "",
+        "checked_at": "2026-11-18T12:00:00+00:00",
+        "methodology": "Корреляция Пирсона дневных изменений цены; минимум 20 наблюдений.",
+        "instruments": [
+          {
+            "ticker": "SU26241RMFS8",
+            "name": "ОФЗ 26241"
+          }
+        ]
+      }
+    },
+    {
+      "id": "GET /v1/bond-news without market history",
+      "method": "GET",
+      "path": "/v1/bond-news",
+      "response": {
+        "articles": [
+          {
+            "id": "news-synthetic-1",
+            "title": "Ключевая ставка и рынок облигаций",
+            "summary": "Синтетическая публикация для проверки контракта.",
+            "url": "https://www.cbr.ru/press/",
+            "source": "Банк России",
+            "published_at": "2026-11-16T10:00:00+00:00",
+            "topic": "Ставка",
+            "bonds": [
+              {
+                "name": "ОФЗ 26241",
+                "ticker": "SU26241RMFS8",
+                "relation": "Общерыночная связь через ставки",
+                "market": {
+                  "benchmark": "RGBI",
+                  "correlation": null,
+                  "observations": 0,
+                  "from_date": null,
+                  "to_date": null,
+                  "reaction": null,
+                  "note": "Недостаточно данных"
+                }
+              }
+            ],
+            "importance_reason": "Решение по ключевой ставке"
+          }
+        ],
+        "sources": [
+          {
+            "source": "Банк России",
+            "available": true,
+            "fetched_at": "2026-11-18T12:00:00+00:00",
+            "error": null
+          },
+          {
+            "source": "Московская биржа",
+            "available": false,
+            "fetched_at": null,
+            "error": "Источник временно недоступен"
+          }
+        ],
+        "portfolio_note": "",
+        "checked_at": "2026-11-18T12:00:00+00:00",
+        "methodology": "Корреляция Пирсона дневных изменений цены; минимум 20 наблюдений.",
+        "instruments": [
+          {
+            "ticker": "SU26241RMFS8",
+            "name": "ОФЗ 26241"
+          }
+        ]
+      }
+    },
+    {
+      "id": "GET /v1/bond-news/chart/{ticker}",
+      "method": "GET",
+      "path": "/v1/bond-news/chart/{ticker}",
+      "response": {
+        "ticker": "SU26241RMFS8",
+        "name": "ОФЗ 26241",
+        "points": [
+          {
+            "date": "2026-10-09",
+            "price": 99.7,
+            "benchmark": 99.7,
+            "price_change_pct": 0.0,
+            "benchmark_change_pct": 0.0
+          },
+          {
+            "date": "2026-10-10",
+            "price": 99.5006,
+            "benchmark": 99.5006,
+            "price_change_pct": -0.2,
+            "benchmark_change_pct": -0.2
+          },
+          {
+            "date": "2026-10-11",
+            "price": 99.4010994,
+            "benchmark": 99.4010994,
+            "price_change_pct": -0.2998,
+            "benchmark_change_pct": -0.2998
+          },
+          {
+            "date": "2026-10-12",
+            "price": 99.4010994,
+            "benchmark": 99.4010994,
+            "price_change_pct": -0.2998,
+            "benchmark_change_pct": -0.2998
+          },
+          {
+            "date": "2026-10-13",
+            "price": 99.50050049939999,
+            "benchmark": 99.50050049939999,
+            "price_change_pct": -0.2001,
+            "benchmark_change_pct": -0.2001
+          },
+          {
+            "date": "2026-10-14",
+            "price": 99.6995015003988,
+            "benchmark": 99.6995015003988,
+            "price_change_pct": -0.0005,
+            "benchmark_change_pct": -0.0005
+          },
+          {
+            "date": "2026-10-15",
+            "price": 99.99860000489998,
+            "benchmark": 99.99860000489998,
+            "price_change_pct": 0.2995,
+            "benchmark_change_pct": 0.2995
+          },
+          {
+            "date": "2026-10-16",
+            "price": 99.69860420488529,
+            "benchmark": 99.69860420488529,
+            "price_change_pct": -0.0014,
+            "benchmark_change_pct": -0.0014
+          },
+          {
+            "date": "2026-10-17",
+            "price": 99.49920699647551,
+            "benchmark": 99.49920699647551,
+            "price_change_pct": -0.2014,
+            "benchmark_change_pct": -0.2014
+          },
+          {
+            "date": "2026-10-18",
+            "price": 99.39970778947904,
+            "benchmark": 99.39970778947904,
+            "price_change_pct": -0.3012,
+            "benchmark_change_pct": -0.3012
+          },
+          {
+            "date": "2026-10-19",
+            "price": 99.39970778947904,
+            "benchmark": 99.39970778947904,
+            "price_change_pct": -0.3012,
+            "benchmark_change_pct": -0.3012
+          },
+          {
+            "date": "2026-10-20",
+            "price": 99.49910749726851,
+            "benchmark": 99.49910749726851,
+            "price_change_pct": -0.2015,
+            "benchmark_change_pct": -0.2015
+          },
+          {
+            "date": "2026-10-21",
+            "price": 99.69810571226304,
+            "benchmark": 99.69810571226304,
+            "price_change_pct": -0.0019,
+            "benchmark_change_pct": -0.0019
+          },
+          {
+            "date": "2026-10-22",
+            "price": 99.99720002939982,
+            "benchmark": 99.99720002939982,
+            "price_change_pct": 0.2981,
+            "benchmark_change_pct": 0.2981
+          },
+          {
+            "date": "2026-10-23",
+            "price": 99.69720842931162,
+            "benchmark": 99.69720842931162,
+            "price_change_pct": -0.0028,
+            "benchmark_change_pct": -0.0028
+          },
+          {
+            "date": "2026-10-24",
+            "price": 99.49781401245299,
+            "benchmark": 99.49781401245299,
+            "price_change_pct": -0.2028,
+            "benchmark_change_pct": -0.2028
+          },
+          {
+            "date": "2026-10-25",
+            "price": 99.39831619844054,
+            "benchmark": 99.39831619844054,
+            "price_change_pct": -0.3026,
+            "benchmark_change_pct": -0.3026
+          },
+          {
+            "date": "2026-10-26",
+            "price": 99.39831619844054,
+            "benchmark": 99.39831619844054,
+            "price_change_pct": -0.3026,
+            "benchmark_change_pct": -0.3026
+          },
+          {
+            "date": "2026-10-27",
+            "price": 99.49771451463897,
+            "benchmark": 99.49771451463897,
+            "price_change_pct": -0.2029,
+            "benchmark_change_pct": -0.2029
+          },
+          {
+            "date": "2026-10-28",
+            "price": 99.69670994366825,
+            "benchmark": 99.69670994366825,
+            "price_change_pct": -0.0033,
+            "benchmark_change_pct": -0.0033
+          },
+          {
+            "date": "2026-10-29",
+            "price": 99.99580007349925,
+            "benchmark": 99.99580007349925,
+            "price_change_pct": 0.2967,
+            "benchmark_change_pct": 0.2967
+          },
+          {
+            "date": "2026-10-30",
+            "price": 99.69581267327875,
+            "benchmark": 99.69581267327875,
+            "price_change_pct": -0.0042,
+            "benchmark_change_pct": -0.0042
+          },
+          {
+            "date": "2026-10-31",
+            "price": 99.49642104793219,
+            "benchmark": 99.49642104793219,
+            "price_change_pct": -0.2042,
+            "benchmark_change_pct": -0.2042
+          },
+          {
+            "date": "2026-11-01",
+            "price": 99.39692462688426,
+            "benchmark": 99.39692462688426,
+            "price_change_pct": -0.304,
+            "benchmark_change_pct": -0.304
+          },
+          {
+            "date": "2026-11-02",
+            "price": 99.39692462688426,
+            "benchmark": 99.39692462688426,
+            "price_change_pct": -0.304,
+            "benchmark_change_pct": -0.304
+          },
+          {
+            "date": "2026-11-03",
+            "price": 99.49632155151113,
+            "benchmark": 99.49632155151113,
+            "price_change_pct": -0.2043,
+            "benchmark_change_pct": -0.2043
+          },
+          {
+            "date": "2026-11-04",
+            "price": 99.69531419461416,
+            "benchmark": 99.69531419461416,
+            "price_change_pct": -0.0047,
+            "benchmark_change_pct": -0.0047
+          },
+          {
+            "date": "2026-11-05",
+            "price": 99.99440013719799,
+            "benchmark": 99.99440013719799,
+            "price_change_pct": 0.2953,
+            "benchmark_change_pct": 0.2953
+          },
+          {
+            "date": "2026-11-06",
+            "price": 99.6944169367864,
+            "benchmark": 99.6944169367864,
+            "price_change_pct": -0.0056,
+            "benchmark_change_pct": -0.0056
+          },
+          {
+            "date": "2026-11-07",
+            "price": 99.49502810291283,
+            "benchmark": 99.49502810291283,
+            "price_change_pct": -0.2056,
+            "benchmark_change_pct": -0.2056
+          },
+          {
+            "date": "2026-11-08",
+            "price": 99.39553307480992,
+            "benchmark": 99.39553307480992,
+            "price_change_pct": -0.3054,
+            "benchmark_change_pct": -0.3054
+          },
+          {
+            "date": "2026-11-09",
+            "price": 99.39553307480992,
+            "benchmark": 99.39553307480992,
+            "price_change_pct": -0.3054,
+            "benchmark_change_pct": -0.3054
+          },
+          {
+            "date": "2026-11-10",
+            "price": 99.49492860788472,
+            "benchmark": 99.49492860788472,
+            "price_change_pct": -0.2057,
+            "benchmark_change_pct": -0.2057
+          },
+          {
+            "date": "2026-11-11",
+            "price": 99.69391846510048,
+            "benchmark": 99.69391846510048,
+            "price_change_pct": -0.0061,
+            "benchmark_change_pct": -0.0061
+          },
+          {
+            "date": "2026-11-12",
+            "price": 99.99300022049577,
+            "benchmark": 99.99300022049577,
+            "price_change_pct": 0.2939,
+            "benchmark_change_pct": 0.2939
+          }
+        ],
+        "events": [
+          {
+            "id": "news-1",
+            "title": "Ключевая ставка Банка России",
+            "summary": "Решение по ключевой ставке",
+            "url": "https://www.cbr.ru/press/test",
+            "source": "Банк России",
+            "published_at": "2026-11-01T12:00:00Z",
+            "topic": "Ставка",
+            "date": "2026-11-01",
+            "relation": "Общерыночная связь через ставки; эмитент в новости может не упоминаться",
+            "reaction": {
+              "from_date": "2026-10-31",
+              "to_date": "2026-11-02",
+              "price_change_pct": -0.1,
+              "benchmark_change_pct": -0.1,
+              "excess_change_pp": 0.0
+            },
+            "importance_reason": "Решение по ключевой ставке"
+          }
+        ],
+        "market": {
+          "benchmark": "RGBI",
+          "correlation": 1,
+          "observations": 30,
+          "from_date": "2026-10-13",
+          "to_date": "2026-11-12",
+          "reaction": null,
+          "note": ""
+        },
+        "sources": [
+          {
+            "source": "Банк России",
+            "available": true,
+            "fetched_at": "2026-11-18T12:00:00+00:00",
+            "error": null
+          }
+        ],
+        "checked_at": "2026-11-18T12:00:00+00:00",
+        "note": "",
+        "methodology": "Линии — изменение от первого общего закрытия (0%), чистая цена облигации и RGBI. Показаны только общие завершённые сессии за последние 60 календарных дней; купоны и НКД не включены. Отметки — даты связанных публикаций за 30 дней по Москве, включая выходные. Отсутствующие котировки не восстанавливаем. r — корреляция Пирсона дневных изменений цены бумаги и индекса ОФЗ RGBI: до 30 общих торговых интервалов за 60 календарных дней, минимум 20. Реакция — изменение чистой цены от закрытия перед публикацией до закрытия первой торговой сессии после даты публикации (Москва); купоны не включены. Совпадение движений не доказывает влияние новости."
+      }
+    },
+    {
+      "id": "GET /v1/bond-news/chart/{ticker} no history",
+      "method": "GET",
+      "path": "/v1/bond-news/chart/{ticker}",
+      "response": {
+        "ticker": "SU26241RMFS8",
+        "name": "ОФЗ 26241",
+        "points": [],
+        "events": [],
+        "market": {
+          "benchmark": "RGBI",
+          "correlation": null,
+          "observations": 0,
+          "from_date": null,
+          "to_date": null,
+          "reaction": null,
+          "note": ""
+        },
+        "sources": [
+          {
+            "source": "Банк России",
+            "available": true,
+            "fetched_at": "2026-11-18T12:00:00+00:00",
+            "error": null
+          }
+        ],
+        "checked_at": "2026-11-18T12:00:00+00:00",
+        "note": "Недостаточно данных",
+        "methodology": "Линии — изменение от первого общего закрытия (0%), чистая цена облигации и RGBI. Показаны только общие завершённые сессии за последние 60 календарных дней; купоны и НКД не включены. Отметки — даты связанных публикаций за 30 дней по Москве, включая выходные. Отсутствующие котировки не восстанавливаем. r — корреляция Пирсона дневных изменений цены бумаги и индекса ОФЗ RGBI: до 30 общих торговых интервалов за 60 календарных дней, минимум 20. Реакция — изменение чистой цены от закрытия перед публикацией до закрытия первой торговой сессии после даты публикации (Москва); купоны не включены. Совпадение движений не доказывает влияние новости."
+      }
+    },
+    {
+      "id": "order-instruments",
+      "method": "GET",
+      "path": "/v1/order/instruments",
+      "response": {
+        "instruments": [
+          {
+            "id": "SU26241RMFS8_TQOB",
+            "name": "ОФЗ 26241",
+            "isin": "RU000A105FZ9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "order-form",
+      "method": "GET",
+      "path": "/v1/order/form",
+      "response": {
+        "account_id": "account-contract",
+        "environment": "sandbox",
+        "instrument": {
+          "id": "SU26241RMFS8_TQOB",
+          "name": "ОФЗ 26241",
+          "isin": "RU000A105FZ9"
+        },
+        "lot_size": 1,
+        "nominal_rub": 1000.0,
+        "accrued_rub": 12.5,
+        "price_step": "0.01",
+        "suggested_price": "82.15",
+        "available_lots": 3,
+        "quoted_at": "2026-11-19T12:00:00Z",
+        "note": "Цена предложения из стакана"
+      }
+    },
+    {
+      "id": "order-form-no-quote",
+      "method": "GET",
+      "path": "/v1/order/form",
+      "response": {
+        "account_id": "account-contract",
+        "environment": "sandbox",
+        "instrument": {
+          "id": "SU26241RMFS8_TQOB",
+          "name": "ОФЗ 26241",
+          "isin": "RU000A105FZ9"
+        },
+        "lot_size": 1,
+        "nominal_rub": 1000.0,
+        "accrued_rub": 12.5,
+        "price_step": "0.01",
+        "suggested_price": null,
+        "available_lots": null,
+        "quoted_at": null,
+        "note": "В стакане нет цены. Укажите свой лимит."
+      }
+    },
+    {
+      "id": "GET /v1/bonds",
+      "method": "GET",
+      "path": "/v1/bonds",
+      "response": {
+        "picks": [
+          {
+            "instrument_id": "RU000A105CM4_TQCB",
+            "name": "ХК Новотранс 001P-03",
+            "issuer": "ХК Новотранс",
+            "logo": "novotrans.png",
+            "logo_color": "#4FA8D8",
+            "yield_pct": 18.6,
+            "price_pct": 97.07,
+            "price_rub": 485.35,
+            "maturity": "2027-10-26",
+            "rating": "AA-",
+            "gov": false
+          }
+        ],
+        "bonds": [
+          {
+            "instrument_id": "SU26238RMFS4_TQOB",
+            "name": "ОФЗ 26238",
+            "issuer": "ОФЗ",
+            "logo": "minfin.png",
+            "logo_color": "#00A651",
+            "yield_pct": 15.4,
+            "price_pct": 61.2,
+            "price_rub": 612.0,
+            "maturity": "2041-05-15",
+            "rating": "AAA",
+            "gov": true
+          },
+          {
+            "instrument_id": "RU000A105CM4_TQCB",
+            "name": "ХК Новотранс 001P-03",
+            "issuer": "ХК Новотранс",
+            "logo": "novotrans.png",
+            "logo_color": "#4FA8D8",
+            "yield_pct": 18.6,
+            "price_pct": 97.07,
+            "price_rub": 485.35,
+            "maturity": "2027-10-26",
+            "rating": "AA-",
+            "gov": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "GET /v1/bonds/{instrument_id}",
+      "method": "GET",
+      "path": "/v1/bonds/{instrument_id}",
+      "response": {
+        "instrument_id": "RU000A105CM4_TQCB",
+        "name": "ХК Новотранс 001P-03",
+        "ticker": "RU000A105CM4",
+        "isin": "RU000A105CM4",
+        "issuer": "ХК Новотранс",
+        "logo": "novotrans.png",
+        "logo_color": "#4FA8D8",
+        "nominal_rub": 500.0,
+        "lot": 1,
+        "price_pct": 97.07,
+        "price_rub": 485.35,
+        "nkd_rub": 3.85,
+        "yield_pct": 18.6,
+        "coupon_rate_pct": 11.75,
+        "coupons_per_year": 4,
+        "next_coupon_date": "2026-12-04",
+        "next_coupon_rub": 14.65,
+        "floating": false,
+        "amortization": true,
+        "maturity": "2027-10-26",
+        "offer_date": null,
+        "offer_kind": null,
+        "qualified_only": false,
+        "trading": true,
+        "rating": "AA-(RU)",
+        "rating_agency": "АКРА",
+        "rating_date": "2026-06-10",
+        "held_quantity": 2,
+        "held_value_rub": 978.4,
+        "held_pnl_rub": 0.0,
+        "held_pnl_pct": 0.0,
+        "coupons": [
+          {
+            "date": "2026-12-04",
+            "amount_rub": 14.65
+          },
+          {
+            "date": "2027-03-05",
+            "amount_rub": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "GET /v1/bonds/{instrument_id}/chart",
+      "method": "GET",
+      "path": "/v1/bonds/{instrument_id}/chart",
+      "response": {
+        "instrument_id": "RU000A105CM4_TQCB",
+        "period": "6m",
+        "points": [
+          {
+            "t": "2026-06-01T07:00:00Z",
+            "price_pct": 95.1
+          },
+          {
+            "t": "2026-11-20T07:00:00Z",
+            "price_pct": 97.07
+          }
+        ],
+        "change_pct": 2.07
+      }
+    },
+    {
+      "id": "GET /v1/bonds/{instrument_id}/orderbook",
+      "method": "GET",
+      "path": "/v1/bonds/{instrument_id}/orderbook",
+      "response": {
+        "instrument_id": "RU000A105CM4_TQCB",
+        "bids": [
+          {
+            "price_pct": 97.0,
+            "quantity": 120
+          }
+        ],
+        "asks": [
+          {
+            "price_pct": 97.15,
+            "quantity": 40
+          },
+          {
+            "price_pct": 97.2,
+            "quantity": 300
+          }
+        ]
+      }
+    }
+  ],
+  "stream": [
+    {
+      "type": "status",
+      "text": "Проверяю данные"
+    },
+    {
+      "type": "text",
+      "text": "Подготовил"
+    },
+    {
+      "type": "text",
+      "text": "Подготовил подборку."
+    },
+    {
+      "type": "done",
+      "result": {
+        "reply": "Подготовил подборку.",
+        "events": [],
+        "table": {
+          "id": "table-contract",
+          "title": "Подборка",
+          "columns": [
+            "Бумага",
+            "Цена",
+            "Подходит",
+            "Рейтинг"
+          ],
+          "rows": [
+            [
+              "ОФЗ",
+              95.5,
+              true,
+              null
+            ]
+          ],
+          "notes": "Данные примера",
+          "csv": "Бумага,Цена\nОФЗ,95.5",
+          "markdown": "| Бумага | Цена |\n| --- | --- |\n| ОФЗ | 95.5 |",
+          "csv_name": "table.csv",
+          "markdown_name": "table.md"
+        },
+        "order": {
+          "request_id": "5ab56e22-24ad-4e55-b0fe-342f6741b127",
+          "account_id": "sandbox-contract",
+          "instrument_id": "SU26241RMFS8_TQOB",
+          "instrument_name": "ОФЗ 26241",
+          "quantity": 2,
+          "rationale": "По условиям пользователя",
+          "status": "pending",
+          "confirmation_code": "5AB56E22",
+          "price": "95.500000001",
+          "order_type": "ORDER_TYPE_LIMIT",
+          "price_type": "PRICE_TYPE_POINT",
+          "result": null
+        },
+        "failed": false,
+        "context": [
+          {
+            "role": "user",
+            "content": "Подбери облигации"
+          },
+          {
+            "role": "assistant",
+            "content": "Подготовил подборку."
+          }
+        ],
+        "suggestion": "Сравни риски",
+        "basket": {
+          "request_id": "basket-contract",
+          "status": "pending",
+          "title": "Подборка",
+          "budget_rub": 2000,
+          "total_rub": 1900,
+          "cash_left_rub": 100,
+          "avg_yield_pct": 12.3,
+          "legs": [
+            {
+              "instrument_id": "SU26241RMFS8_TQOB",
+              "name": "ОФЗ",
+              "isin": "RU000A000001",
+              "rating": "AAA",
+              "maturity": "2030-01-01",
+              "yield_pct": 12.3,
+              "price_pct": 95,
+              "quantity": 2,
+              "amount_rub": 1900,
+              "status": "pending",
+              "message": null
+            }
+          ],
+          "warnings": [
+            "Тестовая подборка"
+          ],
+          "order_type": "ORDER_TYPE_LIMIT",
+          "environment": "production"
+        },
+        "meter": {
+          "used": 80,
+          "capacity": 4000,
+          "percent": 2,
+          "trigger_pct": 80,
+          "compacted": false
+        },
+        "rebalance": {
+          "account_id": "account-contract",
+          "event": {
+            "id": "rebalance-contract",
+            "created_at": "2026-11-17T18:21:38Z",
+            "kind": "rebalance",
+            "title": "План ребалансировки",
+            "text": "Доля компании выше лимита 10% из вашего профиля. Предлагаю продать 601 шт. Биннофарм Групп 001Р-06 на 605 508 ₽ — доля снизится до 10,0%.",
+            "status": "new",
+            "instruments": [
+              {
+                "name": "Биннофарм Групп 001Р-06",
+                "logo": "binnopharmgrou.png",
+                "logo_color": "#0B3A82"
+              }
+            ],
+            "actions": [
+              {
+                "side": "sell",
+                "name": "Биннофарм Групп 001Р-06",
+                "instrument_id": "RU000A107E81_TQCB",
+                "quantity": 601,
+                "amount_rub": 605507.5,
+                "logo": "binnopharmgrou.png",
+                "logo_color": "#0B3A82",
+                "status": "pending",
+                "message": null
+              }
+            ],
+            "total_sell_rub": 605507.5,
+            "total_buy_rub": 0
+          }
+        }
+      }
+    }
+  ],
+  "stream_error": {
+    "type": "error",
+    "text": "Не удалось получить ответ. Попробуйте ещё раз."
+  },
+  "errors": [
+    {
+      "status": 401,
+      "response": {
+        "detail": "Нужен вход"
+      }
+    },
+    {
+      "status": 403,
+      "response": {
+        "detail": "Этот счёт не привязан к пользователю"
+      }
+    },
+    {
+      "status": 409,
+      "response": {
+        "detail": "Состояние изменилось на другом устройстве"
+      }
+    },
+    {
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "missing",
+            "loc": [
+              "body",
+              "messages"
+            ],
+            "msg": "Field required",
+            "input": {}
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+# Секреты: один .env в корне, его читают compose и backend
+.env
+.env.*
+!.env.example
+*.p8
+
+# Данные стека (compose.yaml монтирует их из корня)
+/data/
+/qdrant_storage/
+/outputs/
+/backend/data/
+/backend/qdrant_storage/
+/backend/outputs/
+
+# Python
+.venv/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Xcode и SwiftPM
+ios/build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.build/
+.swiftpm/
+
+# Локальные материалы, не часть продукта
+сверка/
+
+.DS_Store
+.idea/
+.vscode/

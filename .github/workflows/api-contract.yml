@@ -1,0 +1,82 @@
+name: Mobile API contract
+
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - run: pip install -e './backend[dev]'
+      - name: Validate current API and shared examples
+        working-directory: backend
+        run: |
+          python tools/check_api_contract.py
+          python -m pytest tests
+      - name: Protect compatibility with previous Git contract
+        env:
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE: ${{ github.event.before }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="${PR_BASE:-${PUSH_BASE:-}}"
+          if [[ -z "$base" || "$base" =~ ^0+$ ]]; then
+            base=$(git rev-parse HEAD^)
+          fi
+          if git cat-file -e "$base:api/openapi-v1.json" 2>/dev/null; then
+            git show "$base:api/openapi-v1.json" > /tmp/previous-openapi-v1.json
+            cd backend
+            python tools/check_api_contract.py --against /tmp/previous-openapi-v1.json
+          else
+            echo 'First introduction of the v1 contract on this base revision.'
+          fi
+
+  native-consumer:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify shared fixture copy
+        run: cmp api/fixtures/v1.json ios/BondAgentKit/Tests/BondAgentKitTests/Fixtures/v1.json
+      - name: Select an available iOS simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcrun simctl list devices available -j > /tmp/ios-devices.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          inventory = json.loads(Path('/tmp/ios-devices.json').read_text())['devices']
+          for runtime, devices in sorted(inventory.items(), reverse=True):
+              if '.iOS-' not in runtime:
+                  continue
+              for device in devices:
+                  if device['name'].startswith('iPhone') and device['isAvailable']:
+                      with open(os.environ['GITHUB_ENV'], 'a') as out:
+                          out.write('CONTRACT_SIMULATOR=' + device['udid'] + '\n')
+                      raise SystemExit(0)
+          raise SystemExit('No available iPhone simulator')
+          PY
+      - name: Decode backend responses using the real iOS client
+        working-directory: ios/BondAgentKit
+        run: >-
+          xcodebuild -scheme BondAgentKit
+          -destination "platform=iOS Simulator,id=$CONTRACT_SIMULATOR"
+          -derivedDataPath "$RUNNER_TEMP/contract-tests"
+          CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY=- test

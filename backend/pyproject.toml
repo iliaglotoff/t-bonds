@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bond-agent-mvp"
+version = "0.1.0"
+description = "Safe bond portfolio assistant using OpenRouter and T-Invest MCP sandbox"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "beautifulsoup4>=4.12,<5",
+  "numpy>=1.26,<3",
+  "fastapi==0.163.1",
+  # FastAPI 0.163 telemetry calls the opentelemetry 1.45 logger API; 1.46.0 fails every request with a 500.
+  "opentelemetry-api>=1.45,<1.46",
+  "fastembed>=0.7,<1",
+  "httpx[http2]>=0.27,<1",
+  "psycopg[binary]>=3.2,<4",
+  "PyJWT[crypto]>=2.10,<3",
+  "mcp>=1.13,<2",
+  "openai>=1.68,<3",
+  "pydantic==2.14.3",
+  "pydantic-settings>=2.4,<3",
+  "pypdf>=5,<7",
+  "pillow>=12,<14",
+  "openpyxl>=3.1,<4",
+  "defusedxml>=0.7,<1",
+  "python-dotenv>=1.0,<2",
+  "uvicorn>=0.30,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3,<9",
+  "jsonschema>=4.23,<5",
+  "pytest-asyncio>=0.24,<2",
+]
+
+[tool.setuptools.packages.find]
+include = ["bond_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+[tool.setuptools.package-data]
+"bond_agent.weekly" = ["*.json"]

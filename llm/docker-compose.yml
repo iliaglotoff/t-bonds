@@ -1,0 +1,27 @@
+# Тот же запуск в Docker. Нужен NVIDIA Container Toolkit.
+#   docker compose up -d
+#   docker compose logs -f tpro
+services:
+  tpro:
+    image: vllm/vllm-openai:v0.9.2
+    ipc: host
+    ports:
+      - "${PORT:-8000}:8000"
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}
+    command: >
+      --model ${MODEL:-t-tech/T-pro-it-2.0-FP8}
+      --served-model-name t-tech/T-pro-it-2.0
+      --tensor-parallel-size ${TP:-1}
+      --max-model-len 8192
+      --gpu-memory-utilization 0.92
+      --reasoning-parser qwen3
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

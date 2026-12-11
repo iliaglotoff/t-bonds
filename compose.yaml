@@ -1,0 +1,165 @@
+# Стек бэкенда: API, фоновый мониторинг, PostgreSQL и Qdrant.
+#   cp .env.example .env && docker compose up -d --build
+name: bond-agent
+
+services:
+  api:
+    build:
+      context: ./backend
+      args:
+        APP_UID: ${APP_UID:-1000}
+        APP_GID: ${APP_GID:-1000}
+    image: bond-agent:local
+    container_name: bond-agent-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      PYTHONUNBUFFERED: "1"
+    command: ["uvicorn", "mobile_api:app", "--host", "0.0.0.0", "--port", "8090"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8090/v1/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - ./data:/app/data
+      - bond-agent-radar:/app/radar-state:ro
+      - bond-agent-cache:/home/bondagent/.cache
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      qdrant:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  news-radar:
+    profiles: [news-radar]
+    build:
+      context: ./backend
+      dockerfile: radar/Dockerfile
+      additional_contexts:
+        api: service:api
+      args:
+        APP_UID: ${APP_UID:-1000}
+        APP_GID: ${APP_GID:-1000}
+    restart: unless-stopped
+    volumes:
+      - bond-agent-radar:/app/radar-state
+      - bond-agent-radar-models:/home/bondagent/.cache
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    command: ["postgres", "-p", "${PGPORT:?Set PGPORT in .env}"]
+    environment:
+      POSTGRES_DB: ${PGDATABASE:?Set PGDATABASE in .env}
+      POSTGRES_USER: ${PGUSER:?Set PGUSER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      PGPORT: ${PGPORT:?Set PGPORT in .env}
+    volumes:
+      - bond-agent-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -p \"$$PGPORT\" -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    image: bond-agent:local
+    pull_policy: never
+    command: ["python", "-m", "bond_agent.migrate_database"]
+    env_file: [.env]
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  worker:
+    image: bond-agent:local
+    pull_policy: never
+    restart: unless-stopped
+    command: ["python", "-m", "bond_agent.alert_worker"]
+    env_file: [.env]
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      PRODUCTION_T_INVEST_TOKEN: ""
+      ALLOW_PRODUCTION_MCP: "false"
+      ALLOW_PRODUCTION_TRADING: "false"
+      OPENROUTER_API_KEY: "unused-by-alert-worker"
+    volumes:
+      - bond-agent-radar:/app/radar-state:ro
+      - ./data:/app/data:ro
+      - type: bind
+        source: ${APNS_KEY_DIR:-./deploy}
+        target: /run/secrets/apns
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-m", "bond_agent.alert_worker", "--healthcheck"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+
+  weekly-signals:
+    image: bond-agent:local
+    pull_policy: never
+    restart: unless-stopped
+    command: ["python", "-m", "bond_agent.weekly.worker"]
+    env_file: [.env]
+    environment:
+      ALLOW_PRODUCTION_TRADING: "false"
+      OPENROUTER_API_KEY: "unused-by-weekly-radar"
+    volumes:
+      - bond-agent-radar:/app/radar-state
+    healthcheck:
+      test: ["CMD", "python", "-m", "bond_agent.weekly.health"]
+      interval: 60s
+      timeout: 5s
+      start_period: 5m
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: bond-agent-qdrant
+    restart: unless-stopped
+    expose:
+      - "6333"
+    volumes:
+      - ./qdrant_storage:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/6333"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  bond-agent-radar:
+  bond-agent-radar-models:
+  bond-agent-cache:
+  bond-agent-postgres:
