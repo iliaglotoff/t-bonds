@@ -27,7 +27,14 @@ final class ProfileGaugeTests: XCTestCase {
             return view.subviews.compactMap { sceneView(in: $0) }.first
         }
         let view = try XCTUnwrap(sceneView(in: host.view))
-        let root = try XCTUnwrap(view.scene?.rootNode)
+        // Step the same scene explicitly so a busy simulator cannot skip the intermediate frame.
+        let scene = try XCTUnwrap(view.scene)
+        view.scene = nil
+        let renderer = SCNRenderer(device: view.device, options: nil)
+        renderer.scene = scene
+        var sceneTime: TimeInterval = 0
+        renderer.update(atTime: sceneTime)
+        let root = scene.rootNode
         let stick = try XCTUnwrap(root.childNodes(passingTest: { node, _ in node.geometry is SCNCapsule }).first)
         let needle = try XCTUnwrap(stick.parent)
         let marks = try XCTUnwrap(needle.parent).childNodes.filter { $0.geometry is SCNBox }
@@ -35,15 +42,6 @@ final class ProfileGaugeTests: XCTestCase {
         func angle(_ node: SCNNode) -> Float {
             let axis = node.presentation.simdTransform.columns.1
             return atan2(-axis.x, axis.y)
-        }
-        func waitForAngle(where matches: (Float) -> Bool) async throws -> Bool {
-            let clock = ContinuousClock()
-            let deadline = clock.now + .seconds(2)
-            while !matches(angle(needle)) {
-                guard clock.now < deadline else { return false }
-                try await Task.sleep(for: .milliseconds(12))
-            }
-            return true
         }
         for (mark, kind) in zip(marks, ProfileKind.allCases) {
             let color = try XCTUnwrap(mark.geometry?.firstMaterial?.diffuse.contents as? UIColor)
@@ -57,13 +55,20 @@ final class ProfileGaugeTests: XCTestCase {
             let mark = marks[level - 1].position
             let target = atan2(-mark.x, mark.y)
             selection.level = level
-            let moved = try await waitForAngle { current in
-                let progress = (current - old) / (target - old)
-                return progress > 0.01 && progress < 0.99
+            let clock = ContinuousClock()
+            let deadline = clock.now + .seconds(5)
+            while needle.action(forKey: "profileRotation") == nil && clock.now < deadline {
+                try await Task.sleep(for: .milliseconds(10))
             }
-            XCTAssertTrue(moved, "Expected an intermediate angle on the way to level \(level)")
-            let arrived = try await waitForAngle { abs($0 - target) <= 0.01 }
-            XCTAssertTrue(arrived, "Expected the needle to reach level \(level)")
+            let action = try XCTUnwrap(needle.action(forKey: "profileRotation"))
+            renderer.update(atTime: sceneTime)
+            sceneTime += action.duration / 2
+            renderer.update(atTime: sceneTime)
+            let progress = (angle(needle) - old) / (target - old)
+            XCTAssertTrue(progress > 0.01 && progress < 0.99, "Expected an intermediate angle on the way to level \(level)")
+            sceneTime += action.duration
+            renderer.update(atTime: sceneTime)
+            XCTAssertEqual(angle(needle), target, accuracy: 0.01, "Expected the needle to reach level \(level)")
         }
     }
 }
