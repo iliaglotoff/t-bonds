@@ -20,6 +20,7 @@ final class OpenFindingsTests: XCTestCase {
         XCTAssertEqual(sold.answer(papers: 1).big, "Рисков нет")
     }
 
+    @MainActor
     func testConfirmSheetShowsTheBrokerTotal() {
         let estimate: JSONValue = .o(["orderPrice": .o(["totalOrderAmount": .o(["currency": .s("rub"), "units": .s("1023"), "nano": .n(450_000_000)])])])
         XCTAssertEqual(estimatedTotalRub(estimate) ?? 0, 1023.45, accuracy: 0.001)
